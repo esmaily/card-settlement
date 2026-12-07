@@ -1,0 +1,13 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {"accountId": "A", "openingBalance": 100000},
+    {"accountId": "B", "openingBalance": 250000},
+    {"accountId": "Z-idle", "openingBalance": 500000}
+  ],
+  "txs": [
+    {"txId": "T-1", "type": "topup", "accountId": "A", "amount": 50000, "at": "2026-03-01T10:00:00Z"},
+    {"txId": "P-1", "type": "purchase", "accountId": "B", "amount": 10000, "at": "2026-03-01T11:00:00Z"}
+  ]
+}

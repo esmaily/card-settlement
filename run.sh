@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 2 ]]; then
-  echo "Usage: bash run.sh /home/jeffry/Documents/dotin/cardSettlement/samples/feed.json /home/jeffry/Documents/dotin/cardSettlement/outdir" >&2
+  echo "Usage: bash run.sh /abs/path/feed.json /abs/path/outdir" >&2
   exit 2
 fi
 

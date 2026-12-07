@@ -1,0 +1,100 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "A",
+      "openingBalance": 1000000
+    },
+    {
+      "accountId": "B",
+      "openingBalance": 1000000
+    }
+  ],
+  "txs": [
+    {
+      "txId": "F-1",
+      "type": "refund",
+      "accountId": "A",
+      "amount": 1000,
+      "at": "2026-03-01T09:00:00Z",
+      "originalTxId": "P-2"
+    },
+    {
+      "txId": "P-2",
+      "type": "purchase",
+      "accountId": "A",
+      "amount": 50000,
+      "at": "2026-03-01T09:00:00Z"
+    },
+    {
+      "txId": "T-1",
+      "type": "topup",
+      "accountId": "A",
+      "amount": 100,
+      "at": "2026-03-01T09:30:00Z"
+    },
+    {
+      "txId": "F-2",
+      "type": "refund",
+      "accountId": "A",
+      "amount": 100,
+      "at": "2026-03-01T10:00:00Z",
+      "originalTxId": "T-1"
+    },
+    {
+      "txId": "F-3",
+      "type": "refund",
+      "accountId": "B",
+      "amount": 1000,
+      "at": "2026-03-01T10:10:00Z",
+      "originalTxId": "P-2"
+    },
+    {
+      "txId": "F-4",
+      "type": "refund",
+      "accountId": "A",
+      "amount": 1000,
+      "at": "2026-03-01T10:20:00Z"
+    },
+    {
+      "txId": "F-5",
+      "type": "refund",
+      "accountId": "A",
+      "amount": 1000,
+      "at": "2026-03-01T10:30:00Z",
+      "originalTxId": "NOPE"
+    },
+    {
+      "txId": "P-3",
+      "type": "purchase",
+      "accountId": "B",
+      "amount": 2000000,
+      "at": "2026-03-01T11:00:00Z"
+    },
+    {
+      "txId": "F-6",
+      "type": "refund",
+      "accountId": "B",
+      "amount": 1000,
+      "at": "2026-03-01T11:10:00Z",
+      "originalTxId": "P-3"
+    },
+    {
+      "txId": "R-0",
+      "type": "refund",
+      "accountId": "A",
+      "amount": 1000,
+      "at": "2026-03-01T12:00:00Z",
+      "originalTxId": "P-2"
+    },
+    {
+      "txId": "F-7",
+      "type": "refund",
+      "accountId": "A",
+      "amount": 1000,
+      "at": "2026-03-01T12:10:00Z",
+      "originalTxId": "R-0"
+    }
+  ]
+}
