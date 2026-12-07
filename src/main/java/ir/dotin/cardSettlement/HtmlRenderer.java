@@ -18,7 +18,8 @@ final class HtmlRenderer {
 			"invalid_amount", "مبلغ نامعتبر",
 			"insufficient_funds", "موجودی ناکافی",
 			"unknown_original", "خرید مرجع نامعتبر",
-			"refund_exceeds", "بیشتر از مانده خرید"
+			"refund_exceeds", "بیشتر از مانده خرید",
+			"out_of_window", "خارج از مهلت"
 	);
 
 	String render(SettlementResult result, boolean inputWasEmpty) {

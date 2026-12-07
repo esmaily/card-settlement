@@ -8,7 +8,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-/** Command-line entry point for the phase-one card-settlement challenge. */
+/** Command-line entry point for the card-settlement challenge. */
 public final class CardSettlementApplication {
 
 	private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
@@ -35,8 +35,12 @@ public final class CardSettlementApplication {
 		);
 	}
 
-	public record Feed(long feeBps, long feeRounding, List<AccountInput> accounts,
-					   List<TransactionInput> txs) {
+	public record Feed(long feeBps, long feeRounding, Long refundWindowDays,
+					   List<AccountInput> accounts, List<TransactionInput> txs) {
+		public Feed(long feeBps, long feeRounding, List<AccountInput> accounts,
+					List<TransactionInput> txs) {
+			this(feeBps, feeRounding, null, accounts, txs);
+		}
 	}
 
 	public record AccountInput(String accountId, long openingBalance) {

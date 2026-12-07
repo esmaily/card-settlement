@@ -65,6 +65,21 @@ class CardSettlementApplicationTests {
 		assertEquals(500, result.totals().refund());
 	}
 
+	@Test
+	void checksTheRefundWindowBeforeTheRefundLimit() {
+		var result = new SettlementEngine().settle(new CardSettlementApplication.Feed(
+				0, 1, 1L,
+				List.of(account("A", 500)),
+				List.of(
+						transaction("P-1", "purchase", "A", 500, "2026-06-01T12:15:00Z", null),
+						transaction("R-EXACT", "refund", "A", 100, "2026-06-02T15:45:00+03:30", "P-1"),
+						transaction("R-LATE", "refund", "A", 500, "2026-06-03T12:15:01Z", "P-1")
+				)));
+
+		assertEquals(100, result.totals().refund());
+		assertEquals("out_of_window", result.rejected().getFirst().reason());
+	}
+
 	private CardSettlementApplication.SettlementResult settle(long feeBps, long feeRounding,
 			List<CardSettlementApplication.AccountInput> accounts,
 			List<CardSettlementApplication.TransactionInput> transactions) {

@@ -19,7 +19,7 @@ import static ir.dotin.cardSettlement.CardSettlementApplication.SettlementResult
 import static ir.dotin.cardSettlement.CardSettlementApplication.Totals;
 import static ir.dotin.cardSettlement.CardSettlementApplication.TransactionInput;
 
-/** Applies the phase-one rules in the exact order stated by the challenge. */
+/** Applies the settlement rules in the exact order stated by the challenge. */
 final class SettlementEngine {
 
 	SettlementResult settle(Feed feed) {
@@ -87,6 +87,10 @@ final class SettlementEngine {
 						rejected.add(new RejectedTransaction(transaction.txId(), "unknown_original"));
 						continue;
 					}
+					if (isOutsideRefundWindow(feed.refundWindowDays(), originalPurchase.instant, timed.instant())) {
+						rejected.add(new RejectedTransaction(transaction.txId(), "out_of_window"));
+						continue;
+					}
 					long remaining = originalPurchase.amount - originalPurchase.refundedAmount;
 					if (transaction.amount() > remaining) {
 						rejected.add(new RejectedTransaction(transaction.txId(), "refund_exceeds"));
@@ -131,6 +135,15 @@ final class SettlementEngine {
 		return (numerator / (20_000L * feeRounding)) * feeRounding;
 	}
 
+	private boolean isOutsideRefundWindow(Long refundWindowDays, Instant purchaseInstant, Instant refundInstant) {
+		if (refundWindowDays == null) {
+			return false;
+		}
+		long elapsedSeconds = refundInstant.getEpochSecond() - purchaseInstant.getEpochSecond();
+		long allowedSeconds = refundWindowDays * 86_400L;
+		return elapsedSeconds > allowedSeconds;
+	}
+
 	private record TimedTransaction(TransactionInput transaction, Instant instant) {
 	}
 
@@ -146,7 +159,6 @@ final class SettlementEngine {
 	private static final class PurchaseState {
 		private final String accountId;
 		private final long amount;
-		@SuppressWarnings("unused")
 		private final Instant instant;
 		private long refundedAmount;
 
