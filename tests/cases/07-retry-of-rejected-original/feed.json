@@ -1,0 +1,75 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {
+      "accountId": "A",
+      "openingBalance": 0
+    }
+  ],
+  "txs": [
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "A",
+      "amount": 10000,
+      "at": "2026-03-01T09:00:00Z"
+    },
+    {
+      "txId": "T-1",
+      "type": "topup",
+      "accountId": "A",
+      "amount": 1000000,
+      "at": "2026-03-01T10:00:00Z"
+    },
+    {
+      "txId": "P-1",
+      "type": "purchase",
+      "accountId": "A",
+      "amount": 10000,
+      "at": "2026-03-01T11:00:00Z"
+    },
+    {
+      "txId": "Q-1",
+      "type": "purchase",
+      "accountId": "A",
+      "amount": 0,
+      "at": "2026-03-01T12:00:00Z"
+    },
+    {
+      "txId": "Q-1",
+      "type": "purchase",
+      "accountId": "A",
+      "amount": 0,
+      "at": "2026-03-01T12:30:00Z"
+    },
+    {
+      "txId": "G-1",
+      "type": "topup",
+      "accountId": "GHOST",
+      "amount": 500,
+      "at": "2026-03-01T13:00:00Z"
+    },
+    {
+      "txId": "G-1",
+      "type": "topup",
+      "accountId": "GHOST",
+      "amount": 500,
+      "at": "2026-03-01T13:30:00Z"
+    },
+    {
+      "txId": "N-1",
+      "type": "topup",
+      "accountId": "A",
+      "amount": -5,
+      "at": "2026-03-01T14:00:00Z"
+    },
+    {
+      "txId": "N-1",
+      "type": "topup",
+      "accountId": "A",
+      "amount": 5,
+      "at": "2026-03-01T14:30:00Z"
+    }
+  ]
+}
