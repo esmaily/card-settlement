@@ -1,0 +1,7 @@
+{
+  "accounts": [],
+  "fees": {"collected": 0},
+  "applied": [],
+  "rejected": [],
+  "totals": {"topup": 0, "purchase": 0, "refund": 0}
+}

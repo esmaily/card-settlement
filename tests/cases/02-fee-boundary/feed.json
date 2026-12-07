@@ -1,0 +1,12 @@
+{
+  "feeBps": 150,
+  "feeRounding": 100,
+  "accounts": [
+    {"accountId": "A", "openingBalance": 152300},
+    {"accountId": "B", "openingBalance": 152299}
+  ],
+  "txs": [
+    {"txId": "P-OK", "type": "purchase", "accountId": "A", "amount": 150000, "at": "2026-01-01T09:00:00+03:30"},
+    {"txId": "P-LOW", "type": "purchase", "accountId": "B", "amount": 150000, "at": "2026-01-01T10:00:00+03:30"}
+  ]
+}
